@@ -1,15 +1,21 @@
 # ADE — Agent Development Environment
 
-A Windows desktop app for running coding agents (Claude Code, Codex, Gemini CLI, Cursor Agent, OpenCode, Amp)
-side by side in split terminal panes. It shows what each agent is doing, warns you when two agents edit the same
-file, checks their work when they finish, lets several agents race on one task, and includes a built-in git panel to
-review and commit the result. Terminals keep running even if the app window closes or crashes.
+A desktop app for Windows and macOS for running coding agents (Claude Code, Codex, Gemini CLI, Cursor Agent,
+OpenCode, Amp) side by side in split terminal panes. It shows what each agent is doing, warns you when two agents
+edit the same file, checks their work when they finish, lets several agents race on one task, and includes a built-in
+git panel to review and commit the result. Terminals keep running even if the app window closes or crashes.
 
-**[⬇ Download the latest version](https://github.com/vFar/custom-ADE/releases/latest)**
+**[⬇ Download the latest version](https://github.com/vFar/custom-ADE/releases/latest)**: pick the file for your
+system under *Assets*.
 
-This repository only hosts the installer and this guide.
+| Your computer | Download |
+|---|---|
+| Windows 10 / 11 (64-bit) | `ade_<version>_x64-setup.exe` |
+| Mac with Apple Silicon (M1–M4), macOS 11 or newer | `ade_<version>_aarch64.dmg` |
 
-## Install
+This repository only hosts the installers and this guide.
+
+## Install on Windows
 
 **You need:** Windows 10 (version 1809 or newer) or Windows 11, 64-bit. Built and tested on Windows 11.
 
@@ -24,17 +30,47 @@ This repository only hosts the installer and this guide.
 
 That's it. On first start ADE opens a terminal in your home folder.
 
-### Recommended extras
-
+**Recommended extras:**
 - **[Git for Windows](https://git-scm.com/download/win)**: needed for the Source control panel, the collision radar
   and bake-offs. Everything else works without it.
-- **The agent CLIs you want to use.** Install them as usual; ADE finds them on your PATH. The **New ▾** menu shows
-  which ones it found, and clicking a missing one shows how to install it. For example:
+- **The agent CLIs you want to use**, for example:
   - Claude Code: `irm https://claude.ai/install.ps1 | iex` (PowerShell)
   - Codex: `npm install -g @openai/codex`
   - Gemini CLI: `npm install -g @google/gemini-cli`
 
-  Agents installed while ADE is open show up without a restart.
+## Install on macOS
+
+**You need:** a Mac with Apple Silicon (M1, M2, M3, M4) and macOS 11 Big Sur or newer. Intel Macs aren't supported
+yet. The Mac version is new: it's built and tested automatically on a Mac, but hasn't had much hands-on use yet.
+Please report anything odd in [Issues](https://github.com/vFar/custom-ADE/issues).
+
+1. **Download** **`ade_<version>_aarch64.dmg`** from the
+   [latest release](https://github.com/vFar/custom-ADE/releases/latest).
+2. **Open the .dmg** and drag **ade** into **Applications**.
+3. **Open it the first time.** ADE isn't notarised by Apple yet, so macOS stops it the first time:
+   1. Open **ade** from Applications. macOS says it can't verify the app: click **Done** (not *Move to Trash*).
+   2. Open **System Settings → Privacy & Security**, scroll down to *"ade" was blocked…*, and click **Open Anyway**.
+      Confirm with your password or Touch ID.
+
+   You only do this once. (If you're comfortable in Terminal, `xattr -dr com.apple.quarantine /Applications/ade.app`
+   does the same.)
+4. **Open ADE** from Applications, Launchpad or Spotlight.
+
+On first start ADE opens a terminal with your login shell (zsh by default) in your home folder.
+
+**Recommended extras:**
+- **Git**: run `xcode-select --install`, or `brew install git`. Needed for the Source control panel, the collision
+  radar and bake-offs.
+- **The agent CLIs you want to use**, for example:
+  - Claude Code: `curl -fsSL https://claude.ai/install.sh | bash`
+  - Codex: `npm install -g @openai/codex` (or `brew install codex`)
+  - Gemini CLI: `npm install -g @google/gemini-cli`
+
+  ADE reads your PATH from your login shell, so tools installed with Homebrew, npm or installers are found even
+  though the app is started from the Dock.
+
+**On both systems:** ADE finds agents on your PATH. The **New ▾** menu shows which ones it found, and clicking a
+missing one shows how to install it. Agents installed while ADE is open show up without a restart.
 
 ## First steps
 
@@ -48,6 +84,8 @@ That's it. On first start ADE opens a terminal in your home folder.
 | Review, stage and commit changes | **Ctrl+Shift+G** (Source control) |
 | Give one task to several agents and keep the best result | **Bake-off…** in the top bar |
 | Settings, themes, fonts, notifications | **Ctrl+,** |
+
+On a Mac, **⌘** works wherever the table says **Ctrl** (⌘⇧T, ⌘⇧G, ⌘, …). **Alt** is the **⌥ Option** key.
 
 ## What it does
 
@@ -72,21 +110,30 @@ That's it. On first start ADE opens a terminal in your home folder.
 
 ## Update and uninstall
 
+**Windows**
 - **Update:** download the newer `setup.exe` from [Releases](https://github.com/vFar/custom-ADE/releases) and run
   it. It asks you to close ADE first. Shells and agents that are running keep running.
 - **Uninstall:** Windows Settings → Apps → Installed apps → **ade** → Uninstall. Your settings and workspaces stay in
   `%APPDATA%\ade` and `%LOCALAPPDATA%\ade`; delete those folders if you want them gone too.
 
+**macOS**
+- **Update:** quit ADE, download the newer `.dmg`, and drag **ade** into Applications again (replace the old one).
+- **Uninstall:** drag **ade** from Applications to the Trash. Your settings and workspaces stay in
+  `~/Library/Application Support/ade`; delete that folder if you want them gone too.
+
 ## If something goes wrong
 
 - **ADE closed twice in a row unexpectedly?** It starts in *safe mode* (agent hooks, auto-resume and GPU rendering
   off) and says so in a banner, with a button to restart normally.
-- **Logs** are in `%LOCALAPPDATA%\ade\logs` (Settings → About has a button that opens the folder). Please attach
-  them when you report a problem in [Issues](https://github.com/vFar/custom-ADE/issues).
+- **Logs** are in `%LOCALAPPDATA%\ade\logs` on Windows and `~/Library/Application Support/ade/logs` on macOS
+  (Settings → About has a button that opens the folder). Please attach them when you report a problem in
+  [Issues](https://github.com/vFar/custom-ADE/issues).
 - **Windows Defender or SmartScreen blocks the download or the installer:** this is because it isn't signed yet.
   Use *More info → Run anyway*.
+- **macOS says ADE "can't be opened" or "is damaged":** it isn't notarised by Apple yet. Use *System Settings →
+  Privacy & Security → Open Anyway* (see [Install on macOS](#install-on-macos)).
 
 ## Privacy
 
-ADE runs entirely on your PC. It has no accounts and no telemetry: logs and data stay in your user folders. The
-agents you run talk to their own services as usual.
+ADE runs entirely on your computer. It has no accounts and no telemetry: logs and data stay in your user folders.
+The agents you run talk to their own services as usual.
