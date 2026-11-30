@@ -77,6 +77,7 @@ missing one shows how to install it. Agents installed while ADE is open show up 
 | Do this | How |
 |---|---|
 | Open a project folder as a workspace | **Ctrl+Shift+N**, pick the folder and a layout |
+| Reopen a workspace (open, recently closed, recent folders) | **Ctrl+Shift+O**, or the **☰** button left of the tabs |
 | New terminal / split right / split down | **Ctrl+Shift+T** / **Ctrl+Shift+D** / **Ctrl+Shift+E** |
 | Move between panes / resize them | **Alt+Arrow** / **Alt+Shift+Arrow** |
 | Start an agent in a new pane | **New ▾** (next to *New terminal*) → pick an agent |
@@ -90,7 +91,9 @@ On a Mac, **⌘** works wherever the table says **Ctrl** (⌘⇧T, ⌘⇧G, ⌘,
 ## What it does
 
 - **Workspaces and split panes.** Each tab is a project folder with up to 16 terminal panes. Tabs, layouts and
-  panes come back after a restart, and new terminals open in the folder you're working in.
+  panes come back after a restart, and new terminals open in the folder you're working in. The default tab is named
+  after the folder you're in and opens there next time. Closed workspaces can be reopened with their layout, and
+  their agents pick up their conversations.
 - **Agents with status.** Every agent pane shows whether the agent is working, needs you, or is done. You get a
   desktop notification when an agent needs you or finishes. Claude Code sessions resume exactly where they were
   after a restart.
