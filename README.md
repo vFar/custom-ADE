@@ -85,7 +85,7 @@ missing one shows how to install it. Agents installed while ADE is open show up 
 | New line in an agent prompt without sending | **Shift+Enter** |
 | Review, stage and commit changes | **Ctrl+Shift+G** (Source control) |
 | Keep a to-do board for the project | **Ctrl+Shift+B** (Board) |
-| Search an agent's conversation by keywords | **Ctrl+F** in its pane (Claude Code) |
+| Find text in an agent's whole conversation | **Ctrl+F** in its pane (Claude Code) |
 | Find text in a terminal's output | **Ctrl+Shift+F** |
 | Run a saved command or send a saved prompt | **Ctrl+Shift+P** (Quick) |
 | Open a file an agent mentions | Click its path in the terminal |
@@ -112,8 +112,8 @@ On a Mac, **⌘** works wherever the table says **Ctrl** (⌘⇧T, ⌘⇧G, ⌘,
   with your own Claude Code, and *Fix with AI* hands a failed commit to an agent.
 - **To-do board.** Tasks as cards in columns, saved as a Markdown file in your project (`.ade/board.md`), so agents
   can read it too. The ▶ on a card starts an agent on it.
-- **Conversation search.** Press Ctrl+F in a Claude Code pane to open a small search bar there and find anything you
-  or Claude Code wrote, from the first message on. Each pane has its own.
+- **Find in a conversation.** Press Ctrl+F in a Claude Code pane to search the whole conversation as in a browser:
+  every match is highlighted and Enter jumps to the next one. Each pane has its own search.
 - **File links.** Click a file path in a terminal to view the file, pictures included. Shift+click opens it in its
   default app.
 - **Usage meter.** The top bar shows how much of Claude Code's 5-hour and weekly limits you've used.
