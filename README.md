@@ -12,11 +12,7 @@ system under *Assets*.
 | Your computer | Download |
 |---|---|
 | Windows 10 / 11 (64-bit) | `ade_<version>_x64-setup.exe` |
-| Mac with Apple Silicon (M1–M4), macOS 11 or newer | [`ade_0.1.1_aarch64.dmg`](https://github.com/vFar/custom-ADE/releases/download/v0.1.1/ade_0.1.1_aarch64.dmg) |
-
-**On a Mac:** version 0.1.2 is only out for Windows so far, so use 0.1.1 for now. It doesn't have the to-do board,
-quick commands, find in output, file links, pasted images, the usage meter, diff notes, AI buttons or sounds described
-below, and closing its window keeps your terminals running.
+| Mac with Apple Silicon (M1–M4), macOS 11 or newer | `ade_<version>_aarch64.dmg` |
 
 This repository only hosts the installers and this guide.
 
@@ -49,8 +45,8 @@ That's it. On first start ADE opens a terminal in your home folder.
 yet. The Mac version is new: it's built and tested automatically on a Mac, but hasn't had much hands-on use yet.
 Please report anything odd in [Issues](https://github.com/vFar/custom-ADE/issues).
 
-1. **Download** **[`ade_0.1.1_aarch64.dmg`](https://github.com/vFar/custom-ADE/releases/download/v0.1.1/ade_0.1.1_aarch64.dmg)**
-   (the newest version for Mac).
+1. **Download** **`ade_<version>_aarch64.dmg`** from the
+   [latest release](https://github.com/vFar/custom-ADE/releases/latest).
 2. **Open the .dmg** and drag **ade** into **Applications**.
 3. **Open it the first time.** ADE isn't notarised by Apple yet, so macOS stops it the first time:
    1. Open **ade** from Applications. macOS says it can't verify the app: click **Done** (not *Move to Trash*).
@@ -89,6 +85,7 @@ missing one shows how to install it. Agents installed while ADE is open show up 
 | New line in an agent prompt without sending | **Shift+Enter** |
 | Review, stage and commit changes | **Ctrl+Shift+G** (Source control) |
 | Keep a to-do board for the project | **Ctrl+Shift+B** (Board) |
+| Search an agent's conversation by keywords | **Ctrl+F** in its pane (Claude Code) |
 | Find text in a terminal's output | **Ctrl+Shift+F** |
 | Run a saved command or send a saved prompt | **Ctrl+Shift+P** (Quick) |
 | Open a file an agent mentions | Click its path in the terminal |
@@ -115,6 +112,8 @@ On a Mac, **⌘** works wherever the table says **Ctrl** (⌘⇧T, ⌘⇧G, ⌘,
   with your own Claude Code, and *Fix with AI* hands a failed commit to an agent.
 - **To-do board.** Tasks as cards in columns, saved as a Markdown file in your project (`.ade/board.md`), so agents
   can read it too. The ▶ on a card starts an agent on it.
+- **Conversation search.** Press Ctrl+F in a Claude Code pane to open a small search bar there and find anything you
+  or Claude Code wrote, from the first message on. Each pane has its own.
 - **File links.** Click a file path in a terminal to view the file, pictures included. Shift+click opens it in its
   default app.
 - **Usage meter.** The top bar shows how much of Claude Code's 5-hour and weekly limits you've used.
